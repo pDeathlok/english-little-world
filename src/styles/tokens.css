@@ -1,0 +1,25 @@
+:root {
+  --color-bg: #fff8e7;
+  --color-bg-strong: #f8ead0;
+  --color-text: #24313f;
+  --color-muted: #66707c;
+  --color-primary: #3f7cac;
+  --color-primary-dark: #2c5f87;
+  --color-accent: #f6c65b;
+  --color-success: #4f9d69;
+  --color-soft-red: #e36a5c;
+  --color-white: #fffdf8;
+  --shadow-soft: 0 18px 45px rgba(36, 49, 63, 0.13);
+  --shadow-button: 0 8px 20px rgba(36, 49, 63, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --touch-min: 72px;
+}

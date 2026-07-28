@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv-tts/
+.venv-assets/
+.playwright-cli/
+output/
+.DS_Store
+
+# Generated application packages belong in Releases or artifact storage.
+artifacts/**/*.app/
+artifacts/**/*.zip

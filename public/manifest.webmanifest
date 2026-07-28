@@ -1,0 +1,27 @@
+{
+  "name": "咩咩的英语书",
+  "short_name": "咩咩英语书",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff8e7",
+  "theme_color": "#3f7cac",
+  "lang": "zh-CN",
+  "categories": ["education", "books", "kids"],
+  "description": "在生活化场景中自由点读、听词和探索短语的双语互动单词书。",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

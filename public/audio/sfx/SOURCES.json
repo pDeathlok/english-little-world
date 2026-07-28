@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "downloadedAt": "2026-07-26",
+  "licenseReference": "https://freesound.org/help/faq/",
+  "assets": [
+    {
+      "file": "sources/spoon-clinks-freesound-235573.mp3",
+      "sourcePage": "https://freesound.org/people/simosco/sounds/235573/",
+      "author": "simosco",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 250471,
+      "sha256": "7e3d57e4af1e71628bdb94389942ae5f8f364ccbf9243aeff8ca88a03e4b2a89"
+    },
+    {
+      "file": "sources/carrot-crunch-freesound-379343.mp3",
+      "sourcePage": "https://freesound.org/people/Leafs67/sounds/379343/",
+      "author": "Leafs67",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 344897,
+      "sha256": "2c63de8cd393215b744bb72aaa7125c90da86fc3de6ffe03a941f0e37b3df4ff"
+    },
+    {
+      "file": "sources/water-pour-freesound-841426.mp3",
+      "sourcePage": "https://freesound.org/people/astonedf/sounds/841426/",
+      "author": "astonedf",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 38613,
+      "sha256": "e7fb6b68bfb4377ec0995b669460ad3d07a1cfe87328111f176a775160fa1314"
+    },
+    {
+      "file": "sources/cartoon-pop-freesound-245645.mp3",
+      "sourcePage": "https://freesound.org/people/unfa/sounds/245645/",
+      "author": "unfa",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 6528,
+      "sha256": "fe417dd55e38911af1b7aa136a7e77369c503dda4b272a4bb539e91606e131d1"
+    },
+    {
+      "file": "sources/water-drop-pop-freesound-221091.mp3",
+      "sourcePage": "https://freesound.org/people/AlaskaRobotics/sounds/221091/",
+      "author": "AlaskaRobotics",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 5376,
+      "sha256": "20a30a4d006db5fc0806a9ea93d449bbbdfc329231f204981d0627827ef2ffea"
+    },
+    {
+      "file": "sources/small-bell-freesound-414480.mp3",
+      "sourcePage": "https://freesound.org/people/giddster/sounds/414480/",
+      "author": "giddster",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 421824,
+      "sha256": "db58bae88c166cfcdb87ae76fc002d05165e761608666312fb2fec87b8fe1d13"
+    }
+  ]
+}

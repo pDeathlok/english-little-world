@@ -1,0 +1,35 @@
+{
+  "name": "english-little-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build && node scripts/check-bundle-size.mjs",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "audit": "node scripts/audit-content-assets.mjs && npm run audit:audio",
+    "audit:audio": "node scripts/audit-audio-files.mjs",
+    "check": "npm test && npm run audit && npm run build",
+    "tts:generate": "node scripts/generate-tts.mjs",
+    "assets:optimize": "python3 scripts/optimize_generated_assets.py",
+    "assets:archive-unused": "node scripts/archive-unused-runtime-assets.mjs --apply"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.4.2",
+    "@capacitor/ios": "^8.4.2",
+    "@vitejs/plugin-react": "^5.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "vitest": "^3.2.0"
+  }
+}

@@ -375,6 +375,7 @@ export function PictureBookReader({
                     className={[
                       "picture-character-layer",
                       `speaker-${character.speaker}`,
+                      `sprite-${character.spriteLayout ?? "grid-2x2"}`,
                       character.baseline === undefined
                         ? ""
                         : "baseline-positioned",
@@ -387,6 +388,7 @@ export function PictureBookReader({
                         "--layer-y": `${character.y ?? 0}%`,
                         "--layer-baseline": `${character.baseline ?? 0}%`,
                         "--layer-width": `${character.width}%`,
+                        "--layer-aspect": character.aspectRatio ?? 1,
                         "--layer-image": `url("${character.sprite}")`,
                         "--sprite-position": getSpritePosition(pose),
                         "--clip-bottom": `${character.clipBottom ?? 0}%`

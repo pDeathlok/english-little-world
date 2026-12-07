@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChildHome } from "../features/child-home/ChildHome";
+import { ChildHome, type LibrarySection } from "../features/child-home/ChildHome";
 import { ParentCenter } from "../features/parent-center/ParentCenter";
 import { ScenePlayer } from "../features/scene-player/ScenePlayer";
 import { PictureBookReader } from "../features/picture-book/PictureBookReader";
+import { MiniGames } from "../features/mini-games/MiniGames";
 import { getScene, scenes } from "../content/scenes";
 import { getPictureBook } from "../content/picture-books";
 import { AudioEngine } from "../lib/audio-engine";
@@ -19,7 +20,7 @@ import { registerPwa, type PwaRegistrationStatus } from "./pwa";
 import type { SceneId } from "../types/content";
 import type { AppState } from "../types/progress";
 
-type View = "setup" | "home" | "scene" | "picture-book" | "parent";
+type View = "setup" | "home" | "scene" | "picture-book" | "parent" | "games";
 
 interface ActiveBookVisit {
   sceneId: SceneId;
@@ -43,6 +44,7 @@ export function App() {
     latestRead?.sceneId ?? "snack-time"
   );
   const [activePictureBookId, setActivePictureBookId] = useState("mimi-good-meal");
+  const [homeSection, setHomeSection] = useState<LibrarySection>("word-books");
   const [audioReady, setAudioReady] = useState(false);
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator === "undefined" ? true : navigator.onLine
@@ -250,17 +252,24 @@ export function App() {
 
       {view === "home" ? (
         <ChildHome
+          initialSection={homeSection}
           nickname={appState.profile.nickname}
           scenes={visibleScenes}
           audioReady={audioReady}
-          onStartScene={startScene}
+          onStartScene={(sceneId) => { setHomeSection("word-books"); startScene(sceneId); }}
           onStartPictureBook={(bookId) => {
+            setHomeSection("picture-books");
             closeActiveBook();
             unlockAudio();
             setActivePictureBookId(bookId);
             setView("picture-book");
           }}
           onOpenParentCenter={() => setView("parent")}
+          onOpenGames={() => {
+            setHomeSection("games");
+            unlockAudio();
+            setView("games");
+          }}
         />
       ) : null}
 
@@ -294,6 +303,11 @@ export function App() {
             setView("home");
           }}
         />
+      ) : null}
+
+      {view === "games" ? (
+        <MiniGames scenes={visibleScenes} audioEngine={audioEngine} settings={appState.settings}
+          onHome={() => setView("home")} />
       ) : null}
 
       {view === "parent" ? (

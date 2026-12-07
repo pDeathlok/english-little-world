@@ -14,6 +14,12 @@
 6. [绘本互动音效资产与维护规范](./interaction-sound-library.md)：物品与人物动作音效映射、授权来源及扩展流程。
 7. [隐私与本地数据说明](./privacy-and-data.md)：本地存储、网络、缓存、删除和部署者责任。
 
+## 单本绘本合同
+
+- [绘本 01：蹦蹦，好好吃饭](./picture-book-01-mimi-good-meal.md)
+- [绘本 02：蹦蹦找月亮](./picture-book-02-bengbeng-finds-the-moon.md)
+- [绘本 03：蹦蹦说早上好](./picture-book-03-bengbeng-says-good-morning.md)
+
 ## 背景与技术文档
 
 - [早期产品设计文档](./english-little-world-design-doc.md)：保留产品由来和学习设计背景，部分 MVP 范围已经过时。

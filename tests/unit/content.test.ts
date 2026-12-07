@@ -7,9 +7,9 @@ import { getItemExpressionCount, getRandomItemExpression } from "../../src/conte
 import { getItemImageSrc } from "../../src/lib/item-assets";
 
 describe("scene content", () => {
-  it("provides two complete picture books with local artwork", () => {
-    expect(pictureBooks).toHaveLength(2);
-    expect(new Set(pictureBooks.map((book) => book.id)).size).toBe(2);
+  it("provides three complete picture books with local artwork", () => {
+    expect(pictureBooks).toHaveLength(3);
+    expect(new Set(pictureBooks.map((book) => book.id)).size).toBe(3);
 
     for (const book of pictureBooks) {
       expect(book.pages).toHaveLength(8);
@@ -260,5 +260,34 @@ describe("scene content", () => {
     ]);
     expect(mealBook?.pages[1]?.dialogue[0]?.speaker).toBe("dundun");
     expect(mealBook?.pages.at(-1)?.dialogue[0]?.speaker).toBe("tiaotiao");
+  });
+
+  it("builds the school-morning story around one greeting frame", () => {
+    const morningBook = pictureBooks.find(
+      (book) => book.id === "bengbeng-says-good-morning"
+    );
+
+    expect(morningBook?.pages.map((page) => page.dialogue[0]?.textEn)).toEqual([
+      "Good morning, Bengbeng.",
+      "Good morning, Mommy.",
+      "Good morning, Daddy.",
+      "Good morning, little tree.",
+      "Good morning, little flower.",
+      "Good morning, little bird.",
+      "Good morning, Teacher.",
+      "Good morning, friends."
+    ]);
+    expect(morningBook?.pages[0]?.dialogue[0]?.speaker).toBe("tiaotiao");
+    expect(
+      morningBook?.pages.slice(1).every((page) =>
+        page.dialogue.every((dialogue) => dialogue.speaker === "bengbeng")
+      )
+    ).toBe(true);
+    expect(
+      morningBook?.pages
+        .slice(3, 6)
+        .flatMap((page) => page.layeredScene?.props ?? [])
+        .map((prop) => prop.label)
+    ).toEqual(["tree", "flower", "bird"]);
   });
 });

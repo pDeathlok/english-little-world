@@ -11,9 +11,11 @@ interface ChildHomeProps {
   onStartScene: (sceneId: SceneId) => void;
   onStartPictureBook: (bookId: string) => void;
   onOpenParentCenter: () => void;
+  onOpenGames: () => void;
+  initialSection?: LibrarySection;
 }
 
-type LibrarySection = "word-books" | "picture-books";
+export type LibrarySection = "word-books" | "picture-books" | "games";
 
 const descriptionFallbacks: Partial<Record<SceneId, string>> = {
   "snack-time": "Food & little requests",
@@ -26,9 +28,11 @@ export function ChildHome({
   audioReady,
   onStartScene,
   onStartPictureBook,
+  onOpenGames,
+  initialSection = "word-books",
   onOpenParentCenter
 }: ChildHomeProps) {
-  const [section, setSection] = useState<LibrarySection>("word-books");
+  const [section, setSection] = useState<LibrarySection>(initialSection);
 
   return (
     <section className="home-screen library-home" aria-label="Miemie's little library" lang="en">
@@ -36,7 +40,7 @@ export function ChildHome({
         <div>
           <span className="home-eyebrow">Miemie's English Little World</span>
           <h1>Hi, {nickname || DEFAULT_NICKNAME}</h1>
-          <p>Choose a little book and explore at your own pace.</p>
+          <p>Read, play, and explore at your own pace.</p>
         </div>
         <div className="library-header-actions">
           <span className="sound-ready" aria-label={audioReady ? "Sound ready" : "Tap a book to enable sound"}>
@@ -74,6 +78,16 @@ export function ChildHome({
           <strong>Picture Books</strong>
           <small>{pictureBooks.length} gentle stories</small>
         </button>
+        <button
+          className={section === "games" ? "active" : ""}
+          onClick={() => setSection("games")}
+          aria-pressed={section === "games"}
+          lang="en"
+        >
+          <span aria-hidden="true">✦</span>
+          <strong>Mini Games</strong>
+          <small>Play & discover</small>
+        </button>
       </nav>
 
       {section === "word-books" ? (
@@ -104,7 +118,9 @@ export function ChildHome({
             </button>
           ))}
         </div>
-      ) : (
+      ) : null}
+
+      {section === "picture-books" ? (
         <div className="picture-book-grid" aria-label="Picture books">
           {pictureBooks.map((book, index) => (
             <button
@@ -131,7 +147,23 @@ export function ChildHome({
             </button>
           ))}
         </div>
-      )}
+      ) : null}
+
+      {section === "games" ? (
+        <div className="mini-game-library" aria-label="Mini games" lang="en">
+          <button type="button" className="mini-game-tile" onClick={onOpenGames}>
+            <span className="mini-game-cover" aria-hidden="true">
+              <img src={getItemImageSrc("animal-friends", "rabbit")} alt="" />
+              <img src={getItemImageSrc("animal-friends", "rabbit")} alt="" />
+            </span>
+            <span className="mini-game-copy"><small>FLIP · LISTEN · MATCH</small>
+              <strong>Word Match</strong>
+              <span>Flip, listen, and find a matching pair.</span>
+              <em>3 levels · Optional timer <b aria-hidden="true">→</b></em>
+            </span>
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

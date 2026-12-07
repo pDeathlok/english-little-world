@@ -1,9 +1,9 @@
 # English Little World 当前产品基线
 
-**状态：** 当前事实来源（Source of Truth）  
-**最后更新：** 2026-07-24  
-**主要用户：** miemie（咩咩）  
-**主要设备：** iPad / 平板  
+**状态：** 当前事实来源（Source of Truth）
+**最后更新：** 2026-08-01
+**主要用户：** miemie（咩咩）
+**主要设备：** iPad / 平板
 
 本文记录已经实施的产品结构和不可轻易破坏的体验约定。历史设计文档用于解释产品由来；当历史文档与本文冲突时，以本文和当前代码为准。
 
@@ -26,7 +26,7 @@ English Little World 是给低龄儿童和家长共同使用的英语互动书�
 | 分类 | 当前状态 | 约定 |
 |---|---|---|
 | Word Books | 10 本可用 | 使用紧凑卡片，适合继续扩展 |
-| Picture Books | 2 本可用 | 中英双语叙事、角色气泡点读、封面与逐页插画 |
+| Picture Books | 3 本可用 | 中英双语叙事、角色气泡点读、封面与逐页插画 |
 
 当前单词书：
 
@@ -45,6 +45,7 @@ English Little World 是给低龄儿童和家长共同使用的英语互动书�
 
 1. `Bengbeng Tries a Bite` / 《蹦蹦，好好吃饭》
 2. `Bengbeng Looks for the Moon` / 《蹦蹦找月亮》
+3. `Bengbeng Says Good Morning` / 《蹦蹦说早上好》
 
 每本单词书固定包含 12 个可交互物品，目前共 120 个。
 `On the Go` 当前包含 `Subway`，不再包含 `Tractor`。

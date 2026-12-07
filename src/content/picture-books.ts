@@ -10,12 +10,15 @@ export interface PictureBookPage {
 }
 
 export type PictureBookSpeaker = "bengbeng" | "tiaotiao" | "dundun";
+export type PictureBookCharacter = PictureBookSpeaker | "teacher" | "friends";
 export type PictureBookSpriteIndex = 0 | 1 | 2 | 3;
 
 export interface PictureBookLayeredCharacter {
   id: string;
-  speaker: PictureBookSpeaker;
+  speaker: PictureBookCharacter;
   sprite: string;
+  spriteLayout?: "grid-2x2" | "single";
+  aspectRatio?: number;
   supportSurface?: "floor" | "rug" | "bed" | "chair";
   x: number;
   y?: number;
@@ -31,7 +34,13 @@ export interface PictureBookLayeredProp {
   label: string;
   speech?: Readonly<{ en: string; zh: string }>;
   source: string;
-  targetSurface?: "floor" | "rug" | "bedside-table" | "window" | "sky";
+  targetSurface?:
+    | "floor"
+    | "rug"
+    | "bedside-table"
+    | "window"
+    | "sky"
+    | "grass";
   x: number;
   y: number;
   width: number;
@@ -80,7 +89,10 @@ const pictureBookPropSpeech = {
   lamp: { en: "Lamp.", zh: "小灯。" },
   ball: { en: "Ball.", zh: "小球。" },
   moon: { en: "Moon.", zh: "月亮" },
-  cloud: { en: "Cloud.", zh: "云朵。" }
+  cloud: { en: "Cloud.", zh: "云朵。" },
+  tree: { en: "Tree.", zh: "小树。" },
+  flower: { en: "Flower.", zh: "小花。" },
+  bird: { en: "Bird.", zh: "小鸟。" }
 } as const;
 
 export const pictureBooks: PictureBookDefinition[] = [
@@ -1134,6 +1146,502 @@ export const pictureBooks: PictureBookDefinition[] = [
               anchor: { x: 55, y: 52 },
               bubble: { x: 34, y: 17, width: 31 },
               tail: { x: 53, y: 34 }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "bengbeng-says-good-morning",
+    title: "Bengbeng Says Good Morning",
+    titleZh: "蹦蹦说早上好",
+    description: "A sunny school-morning story built around one warm greeting.",
+    descriptionZh: "从家到学校，一路用“早上好”和身边的朋友打招呼。",
+    cover: "/picture-books/bengbeng-says-good-morning/cover.webp",
+    themeColor: "#e6a94f",
+    ageRange: "Ages 2–5",
+    pages: [
+      {
+        id: "mama-says-good-morning",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/bedroom-morning-v1.webp",
+        textEn: "Good morning, Bengbeng.",
+        textZh: "蹦蹦，早上好。",
+        textSide: "right",
+        refrain: "Good morning, Bengbeng.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-1-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "bed",
+              x: 12,
+              baseline: 80,
+              width: 23,
+              pose: 0
+            },
+            {
+              id: "morning-page-1-tiaotiao",
+              speaker: "tiaotiao",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/tiaotiao-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 50,
+              baseline: 92,
+              width: 25,
+              pose: 1,
+              activePose: 2
+            }
+          ],
+          props: []
+        },
+        dialogue: [
+          {
+            id: "tiaotiao-says-good-morning",
+            speaker: "tiaotiao",
+            speakerEn: "Tiaotiao",
+            speakerZh: "跳跳",
+            textEn: "Good morning, Bengbeng.",
+            textZh: "蹦蹦，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 62, y: 48 },
+              bubble: { x: 48, y: 14, width: 34 },
+              tail: { x: 61, y: 34 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-mama",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/bedroom-morning-v1.webp",
+        textEn: "Good morning, Mommy.",
+        textZh: "妈妈，早上好。",
+        textSide: "left",
+        refrain: "Good morning, Mommy.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-2-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "bed",
+              x: 12,
+              baseline: 80,
+              width: 23,
+              pose: 0,
+              activePose: 2
+            },
+            {
+              id: "morning-page-2-tiaotiao",
+              speaker: "tiaotiao",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/tiaotiao-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 50,
+              baseline: 92,
+              width: 25,
+              pose: 1
+            }
+          ],
+          props: []
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-mommy",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, Mommy.",
+            textZh: "妈妈，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 27, y: 52 },
+              bubble: { x: 8, y: 15, width: 34 },
+              tail: { x: 25, y: 36 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-daddy",
+        image: "/picture-books/mimi-good-meal/layers/dining-room-v3.webp",
+        textEn: "Good morning, Daddy.",
+        textZh: "爸爸，早上好。",
+        textSide: "left",
+        refrain: "Good morning, Daddy.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          foreground: "dining-table",
+          characters: [
+            {
+              id: "morning-page-3-dundun",
+              speaker: "dundun",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/dundun-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 5,
+              baseline: 86,
+              width: 34,
+              pose: 1
+            },
+            {
+              id: "morning-page-3-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 39,
+              baseline: 82,
+              width: 29,
+              pose: 3,
+              activePose: 2
+            }
+          ],
+          props: []
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-daddy",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, Daddy.",
+            textZh: "爸爸，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 53, y: 48 },
+              bubble: { x: 40, y: 10, width: 34 },
+              tail: { x: 52, y: 34 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-little-tree",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/school-path-v1.webp",
+        textEn: "Good morning, little tree.",
+        textZh: "小树，早上好。",
+        textSide: "left",
+        refrain: "Good morning, little tree.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-4-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 20,
+              baseline: 93,
+              width: 24,
+              pose: 3,
+              activePose: 2
+            }
+          ],
+          props: [
+            {
+              id: "morning-page-4-tree",
+              label: "tree",
+              speech: pictureBookPropSpeech.tree,
+              source: "/items/generated/at-the-park/tree.webp",
+              targetSurface: "grass",
+              x: 69,
+              y: 43,
+              width: 20,
+              motion: "wiggle",
+              sound: "pop"
+            }
+          ]
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-tree",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, little tree.",
+            textZh: "小树，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 32, y: 56 },
+              bubble: { x: 17, y: 16, width: 38 },
+              tail: { x: 31, y: 39 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-little-flower",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/school-path-v1.webp",
+        textEn: "Good morning, little flower.",
+        textZh: "小花，早上好。",
+        textSide: "left",
+        refrain: "Good morning, little flower.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-5-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 20,
+              baseline: 93,
+              width: 24,
+              pose: 3,
+              activePose: 2
+            }
+          ],
+          props: [
+            {
+              id: "morning-page-5-flower",
+              label: "flower",
+              speech: pictureBookPropSpeech.flower,
+              source: "/items/generated/at-the-park/flower.webp",
+              targetSurface: "grass",
+              x: 72,
+              y: 70,
+              width: 12,
+              motion: "bounce",
+              sound: "chime"
+            }
+          ]
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-flower",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, little flower.",
+            textZh: "小花，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 32, y: 56 },
+              bubble: { x: 17, y: 16, width: 40 },
+              tail: { x: 31, y: 39 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-little-bird",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/school-path-v1.webp",
+        textEn: "Good morning, little bird.",
+        textZh: "小鸟，早上好。",
+        textSide: "left",
+        refrain: "Good morning, little bird.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-6-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 20,
+              baseline: 93,
+              width: 24,
+              pose: 3,
+              activePose: 2
+            }
+          ],
+          props: [
+            {
+              id: "morning-page-6-bird",
+              label: "bird",
+              speech: pictureBookPropSpeech.bird,
+              source: "/items/generated/at-the-park/bird.webp",
+              targetSurface: "sky",
+              x: 72,
+              y: 31,
+              width: 10,
+              motion: "wiggle",
+              sound: "chime"
+            }
+          ]
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-bird",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, little bird.",
+            textZh: "小鸟，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 32, y: 56 },
+              bubble: { x: 17, y: 16, width: 38 },
+              tail: { x: 31, y: 39 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-teacher",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/school-entrance-v2.webp",
+        textEn: "Good morning, Teacher.",
+        textZh: "老师，早上好。",
+        textSide: "left",
+        refrain: "Good morning, Teacher.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-7-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 13,
+              baseline: 92,
+              width: 24,
+              pose: 3,
+              activePose: 2
+            },
+            {
+              id: "morning-page-7-friends",
+              speaker: "friends",
+              sprite:
+                "/picture-books/bengbeng-says-good-morning/layers/classmates-v1.webp",
+              spriteLayout: "single",
+              aspectRatio: 1.6,
+              supportSurface: "floor",
+              x: 44,
+              baseline: 89,
+              width: 37,
+              pose: 0
+            },
+            {
+              id: "morning-page-7-teacher",
+              speaker: "teacher",
+              sprite:
+                "/picture-books/bengbeng-says-good-morning/layers/teacher-v1.webp",
+              spriteLayout: "single",
+              aspectRatio: 0.8,
+              supportSurface: "floor",
+              x: 75,
+              baseline: 96,
+              width: 25,
+              pose: 0
+            }
+          ],
+          props: []
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-teacher",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, Teacher.",
+            textZh: "老师，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 25, y: 55 },
+              bubble: { x: 10, y: 15, width: 37 },
+              tail: { x: 24, y: 39 }
+            }
+          }
+        ]
+      },
+      {
+        id: "good-morning-friends",
+        image:
+          "/picture-books/bengbeng-says-good-morning/layers/school-entrance-v2.webp",
+        textEn: "Good morning, friends.",
+        textZh: "小伙伴们，早上好。",
+        textSide: "left",
+        refrain: "Good morning, friends.",
+        layeredScene: {
+          hideNarration: true,
+          minimalDialogue: true,
+          dialogueStyle: "speaker-tab-dots",
+          characters: [
+            {
+              id: "morning-page-8-bengbeng",
+              speaker: "bengbeng",
+              sprite:
+                "/picture-books/mimi-good-meal/layers/bengbeng-sprites-v3.webp",
+              supportSurface: "floor",
+              x: 13,
+              baseline: 92,
+              width: 24,
+              pose: 2,
+              activePose: 3
+            },
+            {
+              id: "morning-page-8-friends",
+              speaker: "friends",
+              sprite:
+                "/picture-books/bengbeng-says-good-morning/layers/classmates-v1.webp",
+              spriteLayout: "single",
+              aspectRatio: 1.6,
+              supportSurface: "floor",
+              x: 44,
+              baseline: 89,
+              width: 37,
+              pose: 0
+            },
+            {
+              id: "morning-page-8-teacher",
+              speaker: "teacher",
+              sprite:
+                "/picture-books/bengbeng-says-good-morning/layers/teacher-v1.webp",
+              spriteLayout: "single",
+              aspectRatio: 0.8,
+              supportSurface: "floor",
+              x: 75,
+              baseline: 96,
+              width: 25,
+              pose: 0
+            }
+          ],
+          props: []
+        },
+        dialogue: [
+          {
+            id: "bengbeng-greets-friends",
+            speaker: "bengbeng",
+            speakerEn: "Bengbeng",
+            speakerZh: "蹦蹦",
+            textEn: "Good morning, friends.",
+            textZh: "小伙伴们，早上好。",
+            placement: {
+              anchorEdge: "ear",
+              anchor: { x: 25, y: 55 },
+              bubble: { x: 10, y: 15, width: 37 },
+              tail: { x: 24, y: 39 }
             }
           }
         ]

@@ -18,6 +18,7 @@ describe("book-oriented component contracts", () => {
         audioReady={false}
         onStartScene={() => undefined}
         onStartPictureBook={() => undefined}
+        onOpenGames={() => undefined}
         onOpenParentCenter={() => undefined}
       />
     );
@@ -166,6 +167,33 @@ describe("book-oriented component contracts", () => {
             prop.targetSurface !== undefined &&
             Boolean(prop.speech?.en) &&
             Boolean(prop.speech?.zh)
+        )
+    ).toBe(true);
+
+    const morningBook = pictureBooks.find(
+      (book) => book.id === "bengbeng-says-good-morning"
+    );
+    expect(morningBook?.pages).toHaveLength(8);
+    expect(
+      morningBook?.pages.every(
+        (page) =>
+          page.layeredScene?.minimalDialogue &&
+          page.layeredScene.hideNarration &&
+          page.layeredScene.dialogueStyle === "speaker-tab-dots" &&
+          page.dialogue.length === 1 &&
+          page.dialogue[0].textEn === page.textEn
+      )
+    ).toBe(true);
+    expect(
+      morningBook?.pages
+        .slice(6)
+        .flatMap((page) => page.layeredScene?.characters ?? [])
+        .filter((character) => ["teacher", "friends"].includes(character.speaker))
+        .every(
+          (character) =>
+            character.spriteLayout === "single" &&
+            character.aspectRatio !== undefined &&
+            character.supportSurface === "floor"
         )
     ).toBe(true);
   });
